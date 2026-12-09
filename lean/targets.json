@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180106-7667-Biseparable-overlap-inequality-with-the-GHZ-projector",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal H=(\\mathbb C^d)^{\\otimes n}$, $|g\\rangle=d^{-1/2}\\sum_j|j\\rangle^{\\otimes n}$, $G=|g\\rangle\\langle g|$, and $P$ the diagonal projector onto computational words with at most two distinct symbols. Claim: for every biseparable unit vector $\\phi$ (a product $u\\otimes v$ across some nonempty proper cut $A|A^c$), $d\\,\\langle\\phi,G\\phi\\rangle\\le\\langle\\phi,P\\phi\\rangle$.",
+          "title": "Biseparable overlap inequality with the GHZ projector",
+          "value": "It is the reason the same certificate works in every dimension and party count: it bounds how much GHZ overlap a biseparable vector can have relative to its weight on words with at most two symbols.\n\nWords that are constant on each side of a cut use at most two symbols, and the GHZ overlap of u⊗v only sees such words. A Cauchy–Schwarz estimate then bounds d⟨φ,Gφ⟩ by the weight of φ on P. Equality holds, e.g., for |0⟩^{⊗n}."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal H=(\\mathbb C^d)^{\\otimes n}$,$|g\\rangle=d^{-1/2}\\sum_j|j\\rangle^{\\otimes n}$,$G=|g\\rangle\\langle g|$,$P$ 为投影到至多含两个不同符号的计算基字上的对角投影。结论:对每个双可分单位向量 $\\phi$(在某个非空真划分 $A|A^c$ 下为乘积 $u\\otimes v$),有 $d\\,\\langle\\phi,G\\phi\\rangle\\le\\langle\\phi,P\\phi\\rangle$。",
+          "title": "含 GHZ 投影的双可分重叠不等式",
+          "value": "这是同一证书适用于所有维数与方数的原因:它限制了双可分向量相对于其在至多两个符号的字上的权重所能具有的 GHZ 重叠。\n\n在划分两侧各为常值的字至多使用两个符号,而 u⊗v 的 GHZ 重叠只涉及这类字。再用 Cauchy–Schwarz 估计即得 d⟨φ,Gφ⟩ 不超过 φ 在 P 上的权重。等号例如在 |0⟩^{⊗n} 处成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 4990..5088 sha256 42e9eb069aed88faff639b6f0f7b548341e3f2062d242b144993f496c0792bc4; quote_2: bytes 2551..2667 sha256 c01632c51de8834fb4172542cbff0506ea775b58b8614a6a789b372584dd9524",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23919078\", \"current_version\": 1, \"doi\": \"10.5281/zenodo.23919079\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 10796, \"sha256\": \"c4335e273e615af20ffbd3f336bbdbb35f8fc6ce1b20713ac48000a4bd6b6ffc\", \"url\": \"/api/v1/collected-papers/xu-et-al-2023-noisy-ghz-witness-bound-gap/files/source?version=1\"}, \"work\": \"xu-et-al-2023-noisy-ghz-witness-bound-gap\"}",
+        "revision": "769bbe4fc09a09b58e653eabf0e01128c80f6dd0",
+        "sha256": "317a29b3c1f13d4f1b8636686a23d0f542d70ffcb9a31b30f6a57517dc1223ba"
+      },
+      "state": "preparing",
+      "target_digest": "4fe829f4ae23813d686bcf7eada742dc3ec04286793a20dda73a64f52cbdacd1"
+    }
+  }
 }
