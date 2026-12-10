@@ -24,6 +24,30 @@
           "value": "这是同一证书适用于所有维数与方数的原因:它限制了双可分向量相对于其在至多两个符号的字上的权重所能具有的 GHZ 重叠。\n\n在划分两侧各为常值的字至多使用两个符号,而 u⊗v 的 GHZ 重叠只涉及这类字。再用 Cauchy–Schwarz 估计即得 d⟨φ,Gφ⟩ 不超过 φ 在 P 上的权重。等号例如在 |0⟩^{⊗n} 处成立。"
         }
       },
+      "review": {
+        "boundary_cases": "For $n\\leq1$ there are no nonempty proper cuts so the statement is vacuous there; for $d=2$, $P=I$. The inequality is not strict in general (equality e.g. for $\\phi=|0\\rangle^{\\otimes n}$).",
+        "correspondence": {
+          "conclusion": "$d\\langle\\phi,G\\phi\\rangle\\leq\\langle\\phi,P\\phi\\rangle$.",
+          "correspondence": "The Lean statement is Lemma 1 written as d·Re⟨φ,Gφ⟩ ≤ Re⟨φ,Pφ⟩ for every biseparable unit φ, with G, P and biseparability defined exactly as in the source. The expectation values are real because G and P are Hermitian, so taking `.re` loses nothing. The hypotheses are satisfiable, for example by φ = |0…0⟩ with n ≥ 2, and that vector gives equality.",
+          "definitions": "$\\mathcal H=(\\mathbb C^d)^{\\otimes n}$; $G=|g\\rangle\\langle g|$ with $|g\\rangle=d^{-1/2}\\sum_j|j\\rangle^{\\otimes n}$; $P$ the diagonal projector onto computational words with at most two distinct symbols. A unit vector $\\phi$ is biseparable if $\\phi=u\\otimes v$ across some nonempty proper cut $A|A^c$ of the $n$ parties.",
+          "hypotheses": "$\\phi$ biseparable and $\\|\\phi\\|=1$.",
+          "reviewer": "site-review-suSxE3YsL7zlJYidbwusrtuZ9hsjXD4iUoW6RnRmCnE",
+          "scope": "Original curated target direct-f17bbeb26dd80c9135cd6bcd / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $\\mathcal H=(\\mathbb C^d)^{\\otimes n}$, $|g\\rangle=d^{-1/2}\\sum_j|j\\rangle^{\\otimes n}$, $G=|g\\rangle\\langle g|$, and $P$ the diagonal projector onto computational words with at most two distinct symbols. Claim: for every biseparable unit vector $\\phi$ (a product $u\\otimes v$ across some nonempty proper cut $A|A^c$), $d\\,\\langle\\phi,G\\phi\\rangle\\le\\langle\\phi,P\\phi\\rangle$."
+        },
+        "dependencies": "Cauchy–Schwarz; words constant on each side of a cut use at most two symbols.",
+        "domains": "$n,d$ natural numbers; $\\phi$ a complex vector on $(\\mathbb C^d)^{\\otimes n}$.",
+        "evidence": {
+          "audit_sha256": "9b0bfe9e3e65890d766be8512b9f7b5b1109e75ac6d4dfdb13cc67a72b4fc3e7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35ba259ec3c07ffbc56df1dff475c710d8acad8ddee0951c1348d45e30a7bcf7"
+        },
+        "nonvacuity": "For $n\\geq2$, $d\\geq1$, $|0\\rangle^{\\otimes n}$ is a biseparable unit vector (product across any cut); the note applies the lemma to all $n,d\\geq3$.",
+        "preparer": "site-publication-769bbe4fc09a09b58e653eabf0e01128c80f6dd0",
+        "reviewer": "site-review-suSxE3YsL7zlJYidbwusrtuZ9hsjXD4iUoW6RnRmCnE",
+        "source_sha256": "317a29b3c1f13d4f1b8636686a23d0f542d70ffcb9a31b30f6a57517dc1223ba",
+        "target_digest": "4fe829f4ae23813d686bcf7eada742dc3ec04286793a20dda73a64f52cbdacd1"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "769bbe4fc09a09b58e653eabf0e01128c80f6dd0",
         "sha256": "317a29b3c1f13d4f1b8636686a23d0f542d70ffcb9a31b30f6a57517dc1223ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fe829f4ae23813d686bcf7eada742dc3ec04286793a20dda73a64f52cbdacd1"
     }
   }

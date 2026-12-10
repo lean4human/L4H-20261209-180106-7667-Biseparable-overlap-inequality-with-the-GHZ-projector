@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal H=(\\mathbb C^d)^{\\otimes n}$, $|g\\rangle=d^{-1/2}\\sum_j|j\\rangle^{\\otimes n}$, $G=|g\\rangle\\langle g|$, and $P$ the diagonal projector onto computational words with at most two distinct symbols. Claim: for every biseparable unit vector $\\phi$ (a product $u\\otimes v$ across some nonempty proper cut $A|A^c$), $d\\,\\langle\\phi,G\\phi\\rangle\\le\\langle\\phi,P\\phi\\rangle$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Matrix\n\n/-- Computational words of `n` parties with local dimension `d`; the Hilbert\nspace `(ℂ^d)^{⊗ n}` is identified with `Word n d → ℂ` (note, Section 1). -/\nabbrev Word (n d : ℕ) := Fin n → Fin d\n\n/-- Vectors of `𝓗 = (ℂ^d)^{⊗ n}` in the computational basis. -/\nabbrev Vec (n d : ℕ) := Word n d → ℂ\n\n/-- Operators on `𝓗`. -/\nabbrev Op (n d : ℕ) := Matrix (Word n d) (Word n d) ℂ\n\n/-- Inner product `⟨φ, ψ⟩`, conjugate-linear in the first slot. -/\nnoncomputable def ip {n d : ℕ} (φ ψ : Vec n d) : ℂ := ∑ x, star (φ x) * ψ x\n\n/-- Unit norm: `‖φ‖ = 1`. -/\ndef IsUnitVec {n d : ℕ} (φ : Vec n d) : Prop := ∑ x, ‖φ x‖ ^ 2 = 1\n\n/-- Expectation value `Re ⟨ψ, A ψ⟩`. -/\nnoncomputable def expect {n d : ℕ} (A : Op n d) (ψ : Vec n d) : ℝ :=\n  (ip ψ (A *ᵥ ψ)).re\n\n/-- Biseparable vector (note, proof of Lemma 1): there is a nonempty proper cut\n`A | Aᶜ` with `φ = u ⊗ v`; encoded as a pointwise product of a function of the\n`A`-coordinates and a function of the `Aᶜ`-coordinates. -/\ndef IsBisep {n d : ℕ} (φ : Vec n d) : Prop :=\n  ∃ A : Finset (Fin n), A.Nonempty ∧ A ≠ Finset.univ ∧\n    ∃ u v : Vec n d,\n      (∀ x y : Word n d, (∀ i ∈ A, x i = y i) → u x = u y) ∧\n      (∀ x y : Word n d, (∀ i, i ∉ A → x i = y i) → v x = v y) ∧\n      ∀ x, φ x = u x * v x\n\nopen Classical in\n/-- GHZ vector `|g⟩ = d^{-1/2} ∑_j |j⟩^{⊗ n}`. -/\nnoncomputable def ghz (n d : ℕ) : Vec n d :=\n  fun x => if ∃ j : Fin d, ∀ i, x i = j then ((1 / Real.sqrt d : ℝ) : ℂ) else 0\n\n/-- `G = |g⟩⟨g|`. -/\nnoncomputable def Gop (n d : ℕ) : Op n d :=\n  Matrix.of fun x y => ghz n d x * star (ghz n d y)\n\nopen Classical in\n/-- `P`: diagonal projector onto words containing at most two distinct symbols. -/\nnoncomputable def Pop (n d : ℕ) : Op n d :=\n  Matrix.diagonal fun x => if (Finset.univ.image x).card ≤ 2 then 1 else 0\n\n/-- Lemma 1: for every biseparable unit vector φ, d⟨φ,Gφ⟩ ≤ ⟨φ,Pφ⟩. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, ∀ φ : Vec n d, IsBisep φ → IsUnitVec φ →\n    (d : ℝ) * expect (Gop n d) φ ≤ expect (Pop n d) φ\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-769bbe4fc09a09b58e653eabf0e01128c80f6dd0",
+  "reading": {
+    "en": {
+      "contribution": "Words that are constant on each side of a cut use at most two symbols, and the GHZ overlap of u⊗v only sees such words. A Cauchy–Schwarz estimate then bounds d⟨φ,Gφ⟩ by the weight of φ on P. Equality holds, e.g., for |0⟩^{⊗n}.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang in this note (Lemma 1); no prior result is claimed for it.",
+      "motivation": "It is the reason the same certificate works in every dimension and party count: it bounds how much GHZ overlap a biseparable vector can have relative to its weight on words with at most two symbols.",
+      "statement": "Let $\\mathcal H=(\\mathbb C^d)^{\\otimes n}$, $|g\\rangle=d^{-1/2}\\sum_j|j\\rangle^{\\otimes n}$, $G=|g\\rangle\\langle g|$, and $P$ the diagonal projector onto computational words with at most two distinct symbols. Claim: for every biseparable unit vector $\\phi$ (a product $u\\otimes v$ across some nonempty proper cut $A|A^c$), $d\\,\\langle\\phi,G\\phi\\rangle\\le\\langle\\phi,P\\phi\\rangle$.",
+      "title": "Biseparable overlap inequality with the GHZ projector"
+    },
+    "zh": {
+      "contribution": "在划分两侧各为常值的字至多使用两个符号,而 u⊗v 的 GHZ 重叠只涉及这类字。再用 Cauchy–Schwarz 估计即得 d⟨φ,Gφ⟩ 不超过 φ 在 P 上的权重。等号例如在 |0⟩^{⊗n} 处成立。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 在本文中证明(引理 1);未声称有先前结果。",
+      "motivation": "这是同一证书适用于所有维数与方数的原因:它限制了双可分向量相对于其在至多两个符号的字上的权重所能具有的 GHZ 重叠。",
+      "statement": "设 $\\mathcal H=(\\mathbb C^d)^{\\otimes n}$,$|g\\rangle=d^{-1/2}\\sum_j|j\\rangle^{\\otimes n}$,$G=|g\\rangle\\langle g|$,$P$ 为投影到至多含两个不同符号的计算基字上的对角投影。结论:对每个双可分单位向量 $\\phi$(在某个非空真划分 $A|A^c$ 下为乘积 $u\\otimes v$),有 $d\\,\\langle\\phi,G\\phi\\rangle\\le\\langle\\phi,P\\phi\\rangle$。",
+      "title": "含 GHZ 投影的双可分重叠不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180106-7667-Biseparable-overlap-inequality-with-the-GHZ-projector",
+  "review_scope": {
+    "boundary_cases": "For $n\\leq1$ there are no nonempty proper cuts so the statement is vacuous there; for $d=2$, $P=I$. The inequality is not strict in general (equality e.g. for $\\phi=|0\\rangle^{\\otimes n}$).",
+    "correspondence": {
+      "conclusion": "$d\\langle\\phi,G\\phi\\rangle\\leq\\langle\\phi,P\\phi\\rangle$.",
+      "correspondence": "The Lean statement is Lemma 1 written as d·Re⟨φ,Gφ⟩ ≤ Re⟨φ,Pφ⟩ for every biseparable unit φ, with G, P and biseparability defined exactly as in the source. The expectation values are real because G and P are Hermitian, so taking `.re` loses nothing. The hypotheses are satisfiable, for example by φ = |0…0⟩ with n ≥ 2, and that vector gives equality.",
+      "definitions": "$\\mathcal H=(\\mathbb C^d)^{\\otimes n}$; $G=|g\\rangle\\langle g|$ with $|g\\rangle=d^{-1/2}\\sum_j|j\\rangle^{\\otimes n}$; $P$ the diagonal projector onto computational words with at most two distinct symbols. A unit vector $\\phi$ is biseparable if $\\phi=u\\otimes v$ across some nonempty proper cut $A|A^c$ of the $n$ parties.",
+      "hypotheses": "$\\phi$ biseparable and $\\|\\phi\\|=1$.",
+      "reviewer": "site-review-suSxE3YsL7zlJYidbwusrtuZ9hsjXD4iUoW6RnRmCnE",
+      "scope": "Original curated target direct-f17bbeb26dd80c9135cd6bcd / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $\\mathcal H=(\\mathbb C^d)^{\\otimes n}$, $|g\\rangle=d^{-1/2}\\sum_j|j\\rangle^{\\otimes n}$, $G=|g\\rangle\\langle g|$, and $P$ the diagonal projector onto computational words with at most two distinct symbols. Claim: for every biseparable unit vector $\\phi$ (a product $u\\otimes v$ across some nonempty proper cut $A|A^c$), $d\\,\\langle\\phi,G\\phi\\rangle\\le\\langle\\phi,P\\phi\\rangle$."
+    },
+    "dependencies": "Cauchy–Schwarz; words constant on each side of a cut use at most two symbols.",
+    "domains": "$n,d$ natural numbers; $\\phi$ a complex vector on $(\\mathbb C^d)^{\\otimes n}$.",
+    "nonvacuity": "For $n\\geq2$, $d\\geq1$, $|0\\rangle^{\\otimes n}$ is a biseparable unit vector (product across any cut); the note applies the lemma to all $n,d\\geq3$.",
+    "preparer": "site-publication-769bbe4fc09a09b58e653eabf0e01128c80f6dd0",
+    "reviewer": "site-review-suSxE3YsL7zlJYidbwusrtuZ9hsjXD4iUoW6RnRmCnE",
+    "source_sha256": "317a29b3c1f13d4f1b8636686a23d0f542d70ffcb9a31b30f6a57517dc1223ba",
+    "target_digest": "4fe829f4ae23813d686bcf7eada742dc3ec04286793a20dda73a64f52cbdacd1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 4990..5088 sha256 42e9eb069aed88faff639b6f0f7b548341e3f2062d242b144993f496c0792bc4; quote_2: bytes 2551..2667 sha256 c01632c51de8834fb4172542cbff0506ea775b58b8614a6a789b372584dd9524",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23919078\", \"current_version\": 1, \"doi\": \"10.5281/zenodo.23919079\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 10796, \"sha256\": \"c4335e273e615af20ffbd3f336bbdbb35f8fc6ce1b20713ac48000a4bd6b6ffc\", \"url\": \"/api/v1/collected-papers/xu-et-al-2023-noisy-ghz-witness-bound-gap/files/source?version=1\"}, \"work\": \"xu-et-al-2023-noisy-ghz-witness-bound-gap\"}",
+    "revision": "769bbe4fc09a09b58e653eabf0e01128c80f6dd0",
+    "sha256": "317a29b3c1f13d4f1b8636686a23d0f542d70ffcb9a31b30f6a57517dc1223ba"
+  },
+  "source_digest": "317a29b3c1f13d4f1b8636686a23d0f542d70ffcb9a31b30f6a57517dc1223ba",
+  "sources": {
+    "README.md": {
+      "sha256": "317a29b3c1f13d4f1b8636686a23d0f542d70ffcb9a31b30f6a57517dc1223ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- Computational words of `n` parties with local dimension `d`; the Hilbert\nspace `(ℂ^d)^{⊗ n}` is identified with `Word n d → ℂ` (note, Section 1). -/\nabbrev Word (n d : ℕ) := Fin n → Fin d\n\n/-- Vectors of `𝓗 = (ℂ^d)^{⊗ n}` in the computational basis. -/\nabbrev Vec (n d : ℕ) := Word n d → ℂ\n\n/-- Operators on `𝓗`. -/\nabbrev Op (n d : ℕ) := Matrix (Word n d) (Word n d) ℂ\n\n/-- Inner product `⟨φ, ψ⟩`, conjugate-linear in the first slot. -/\nnoncomputable def ip {n d : ℕ} (φ ψ : Vec n d) : ℂ := ∑ x, star (φ x) * ψ x\n\n/-- Unit norm: `‖φ‖ = 1`. -/\ndef IsUnitVec {n d : ℕ} (φ : Vec n d) : Prop := ∑ x, ‖φ x‖ ^ 2 = 1\n\n/-- Expectation value `Re ⟨ψ, A ψ⟩`. -/\nnoncomputable def expect {n d : ℕ} (A : Op n d) (ψ : Vec n d) : ℝ :=\n  (ip ψ (A *ᵥ ψ)).re\n\n/-- Biseparable vector (note, proof of Lemma 1): there is a nonempty proper cut\n`A | Aᶜ` with `φ = u ⊗ v`; encoded as a pointwise product of a function of the\n`A`-coordinates and a function of the `Aᶜ`-coordinates. -/\ndef IsBisep {n d : ℕ} (φ : Vec n d) : Prop :=\n  ∃ A : Finset (Fin n), A.Nonempty ∧ A ≠ Finset.univ ∧\n    ∃ u v : Vec n d,\n      (∀ x y : Word n d, (∀ i ∈ A, x i = y i) → u x = u y) ∧\n      (∀ x y : Word n d, (∀ i, i ∉ A → x i = y i) → v x = v y) ∧\n      ∀ x, φ x = u x * v x\n\nopen Classical in\n/-- GHZ vector `|g⟩ = d^{-1/2} ∑_j |j⟩^{⊗ n}`. -/\nnoncomputable def ghz (n d : ℕ) : Vec n d :=\n  fun x => if ∃ j : Fin d, ∀ i, x i = j then ((1 / Real.sqrt d : ℝ) : ℂ) else 0\n\n/-- `G = |g⟩⟨g|`. -/\nnoncomputable def Gop (n d : ℕ) : Op n d :=\n  Matrix.of fun x y => ghz n d x * star (ghz n d y)\n\nopen Classical in\n/-- `P`: diagonal projector onto words containing at most two distinct symbols. -/\nnoncomputable def Pop (n d : ℕ) : Op n d :=\n  Matrix.diagonal fun x => if (Finset.univ.image x).card ≤ 2 then 1 else 0\n\n/-- Lemma 1: for every biseparable unit vector φ, d⟨φ,Gφ⟩ ≤ ⟨φ,Pφ⟩. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, ∀ φ : Vec n d, IsBisep φ → IsUnitVec φ →\n    (d : ℝ) * expect (Gop n d) φ ≤ expect (Pop n d) φ\n",
+    "state": "preparing",
+    "target_digest": "4fe829f4ae23813d686bcf7eada742dc3ec04286793a20dda73a64f52cbdacd1"
+  },
+  "target_id": "proposition"
+}
